@@ -34,7 +34,7 @@ class fighter:
                return self.attack * 11
 
         else:
-            return
+            return "string"
 
     def resoSkill(self):
         clamp = False
@@ -78,11 +78,11 @@ class fighter:
             print("energy insufficient")
             return "string"
                 
-class Match:
-    round = 0 
+class Match: 
     def __init__(self, player1, player2):
         self.player1 = player1
         self.player2 = player2
+        self.round = 0
 
     def battle(self):
         def router(attack, player):
@@ -110,6 +110,8 @@ class Match:
                 self.player2.health = self.player2.health - assault 
             else:
                 self.player2.health = 0
+                self.player2.alive = False
+                break
     
             print("player 2 energy: ", self.player2.energy, "health: ", self.player2.health) 
 
@@ -122,6 +124,7 @@ class Match:
                 self.player1.health = self.player1.health - assault2
             else:
                 self.player1.health = 0
+                self.player1.alive = False
                 
             self.round = self.round + 1
         if(self.player1.health != 0):

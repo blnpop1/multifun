@@ -1,4 +1,5 @@
 import socket
+import copy
 from combat import Fighter
 from combat import Match
 
@@ -23,7 +24,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
         connection1.sendall(message.encode('utf-8'))
         connection2.sendall(message.encode('utf-8'))
 
-    messageBoth("match will start soon. Select a player. (Name)")
+    messageBoth("match will start soon. Select a player. (Name)\n")
 
     char1 = connection1.recv(1024).decode('utf-8')
     char2 = connection2.recv(1024).decode('utf-8')
@@ -34,18 +35,22 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
     combatant3 = Fighter("lynks", 50000, 150, True, 0, 6, "archer")
 
     fighterlist = [combatant1, combatant2, combatant3]
+    dubLst = copy.deepcopy(fighterlist)
 
     #more combatants?
+
+
+    #declare 2 player combatants
 
     final1 = None
     final2 = None
     round = 0
 
-    for fighter in fighterlist:
-        if(char1 == fighter.getName()):
-            final1 = fighter
-        if(char2 == fighter.getName()):
-            final2 = fighter
+    for i in range(0, len(fighterlist)):
+        if(char1 == fighterlist[i].getName()):
+            final1 = fighterlist[i]
+        if(char2 == fighterlist[i].getName()):
+            final2 = dubLst[i]
 
     war = Match(final1, final2)
 
@@ -61,17 +66,19 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
             return "string"
         
     while(final1.health > 0 and final2.health > 0):
-        messageBoth("----------player 1's turn---------")
-        mess = "round "+ round + ":"
+        messageBoth("----------player 1's turn---------\n")
+        mess = "round " + str(round) + ":\n"
         messageBoth(mess)
-        messageBoth("player 1 energy: ", final1.energy, "player 1 health: ", final1.health)
-        messageBoth("-------------------")
+        messageBoth("player 1 energy: " + str(final1.energy) + " player 1 health: " + str(final1.health) + "\n")
+        messageBoth("-------------------\n")
+        connection1.sendall("Your turn:\n".encode('utf-8'))
 
         assault = connection1.recv(1024).decode('utf-8')
         
         assault = router(assault, final1)
         while(isinstance(assault, str)):
-            assault = connection1.recv(1024).decode('utf-8')
+            connection1.sendall("invalid command. try again.\n".encode('utf-8'))
+            assault = connection1.recv(1024).decode('utf-8') 
             assault = router(assault, final1)
 
         
@@ -81,12 +88,15 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
             final2.health = 0
             final2.alive = False 
             break
-        messageBoth("------------player 2's turn------------")
-        messageBoth("player 2 energy: ", final2.energy, "player 2 health: ", final2.health) 
+        messageBoth("------------player 2's turn------------\n")
+        messageBoth("player 2 energy: " + str(final2.energy) + " player 2 health: " + str(final2.health) + "\n") 
+        messageBoth("-------------")
+        connection2.sendall("Your turn:\n".encode('utf-8'))
 
         assault2 = connection2.recv(1024).decode('utf-8')
         assault2 = router(assault2, final2)
         while(isinstance(assault2, str)):
+            connection2.sendall("invalid command. try again.\n".encode('utf-8'))
             assault2 = connection2.recv(1024).decode('utf-8')
             assault2 = router(assault2, final2)
 
@@ -98,9 +108,9 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
             
         round = round + 1
     if(final1.health != 0):
-        print("player 1 wins!")
+        messageBoth("player 1 wins!\n") 
     else:
-        print("player 2 wins!")
+        messageBoth("player 2 wins!\n")
 
 
 

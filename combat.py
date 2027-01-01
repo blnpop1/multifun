@@ -87,6 +87,7 @@ class Match:
         self.player2 = player2
         self.round = 0
 
+    #offline core logic for battle, not used in server side computations
     def battle(self):
         def router(attack, player):
             if(attack == "basic"):

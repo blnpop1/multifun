@@ -62,7 +62,6 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
         elif(attack == "ult"):
             return player.ultimate()
         else:
-            print("not a valid command. try again")
             return "string"
         
     while(final1.health > 0 and final2.health > 0):
@@ -73,12 +72,13 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
         messageBoth("-------------------\n")
         connection1.sendall("Your turn:\n".encode('utf-8'))
 
-        assault = connection1.recv(1024).decode('utf-8')
+        assault = connection1.recv(1024).decode('utf-8').strip().lower()
         
         assault = router(assault, final1)
         while(isinstance(assault, str)):
-            connection1.sendall("invalid command. try again.\n".encode('utf-8'))
-            assault = connection1.recv(1024).decode('utf-8') 
+            connection1.sendall("invalid command/insufficient energy. try again.\n".encode('utf-8'))
+            connection1.sendall("Your turn:\n".encode('utf-8'))
+            assault = connection1.recv(1024).decode('utf-8') .strip().lower()
             assault = router(assault, final1)
 
         
@@ -90,14 +90,15 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
             break
         messageBoth("------------player 2's turn------------\n")
         messageBoth("player 2 energy: " + str(final2.energy) + " player 2 health: " + str(final2.health) + "\n") 
-        messageBoth("-------------")
+        messageBoth("--------------\n")
         connection2.sendall("Your turn:\n".encode('utf-8'))
 
-        assault2 = connection2.recv(1024).decode('utf-8')
+        assault2 = connection2.recv(1024).decode('utf-8').strip().lower()
         assault2 = router(assault2, final2)
         while(isinstance(assault2, str)):
             connection2.sendall("invalid command. try again.\n".encode('utf-8'))
-            assault2 = connection2.recv(1024).decode('utf-8')
+            connection2.sendall("Your turn:\n".encode('utf-8'))
+            assault2 = connection2.recv(1024).decode('utf-8').strip().lower()
             assault2 = router(assault2, final2)
 
         if(final1.health - assault2 > 0): 

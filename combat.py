@@ -3,7 +3,7 @@
 #make it a text based gamey then link it up to gui
 import time
 #use time as flow tester
-class fighter:
+class Fighter:
 
     def __init__(self, name, health, attack, alive, energy, cap, classs):
         self.name = name
@@ -13,6 +13,9 @@ class fighter:
         self.energy = energy
         self.cap = cap
         self.classs = classs
+
+    def getName(self):
+        return self.name
 
     def basicAtk(self):
         def energyChanger(amt):
@@ -95,10 +98,12 @@ class Match:
             else:
                 print("not a valid command. try again")
                 return "string"
+            
         while(self.player1.health > 0 and self.player2.health > 0):
-
+            print("----------player 1's turn---------")
             print("round", self.round, ":")
-            print("player 1 energy: ", self.player1.energy, "health: ", self.player1.health)
+            print("player 1 energy: ", self.player1.energy, "player 1 health: ", self.player1.health)
+            print("-------------------")
 
             assault = input("enter attack type (basic, skill, ult): ")
             assault = router(assault, self.player1)
@@ -112,8 +117,8 @@ class Match:
                 self.player2.health = 0
                 self.player2.alive = False
                 break
-    
-            print("player 2 energy: ", self.player2.energy, "health: ", self.player2.health) 
+            print("------------player 2's turn------------")
+            print("player 2 energy: ", self.player2.energy, "player 2 health: ", self.player2.health) 
 
             assault2 = input("enter attack type (basic, skill, ult): ")
             assault2 = router(assault2, self.player2)
@@ -131,19 +136,6 @@ class Match:
             print("player 1 wins!")
         else:
             print("player 2 wins!")
-        
-
-
-combatant1 = fighter("romeo", 100000, 100, True, 0, 6, "warrior")
-combatant2 = fighter("wilthor", 75000, 125, True, 0, 9, "mage")
-combatant3 = fighter("lynks", 50000, 150, True, 0, 6, "archer")
-
-#perhaps add more combatants to choose?
-#print statements pending
-
-war1 = Match(combatant1, combatant2)
-war1.battle()
-
 
 
 

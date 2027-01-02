@@ -1,11 +1,18 @@
 import socket
-
+#ip for local testing
 host = '127.0.0.1'
 port = 65432
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
     socky.connect((host, port))
     print("connected to server")
+    
+    bot = input("would you like to play with a bot? (Y/n): ").strip().lower()
+
+    while bot != "y" and bot != "n":
+        bot = input("would you like to play with a bot? (Y/n): ").strip().lower()
+
+    socky.sendall(bot.encode('utf-8'))
 
     data = socky.recv(1024).decode('utf-8')
     print("Server: " + str(data)) 
@@ -16,6 +23,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
         character = input("Romeo: Warrior\nWilthor: Mage\nLynks: Archer\n------\n:").strip().lower()
 
     socky.sendall(character.encode('utf-8'))
+
 
     while "wins" not in data: 
 

@@ -3,7 +3,11 @@ import socket
 host = '127.0.0.1'
 port = 65432
 
-with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as socky:
+
+#readability (personal preference)
+socky = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+with socky:
     socky.connect((host, port))
     print("connected to server")
     
